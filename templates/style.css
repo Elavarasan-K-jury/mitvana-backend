@@ -1,0 +1,267 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+}
+
+#main {
+    width: 100%;
+    padding: 20px 30px;
+}
+
+.invoice-title {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Ack Section */
+.ack-section {
+    width: 20%;
+    margin-bottom: 10px;
+}
+
+.ack-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+}
+
+.ack-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.bold-text {
+    font-weight: bold;
+}
+
+/* Company Section */
+.company-section {
+    border: 1px solid black;
+}
+
+.company-header {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid black;
+}
+
+.company-logo {
+    width: 20%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.company-details {
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.company-info {
+    width: 100%;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.company-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+}
+
+.company-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Consignee Section */
+.consignee-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.consignee-column {
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+}
+
+.consignee-info {
+    width: 50%;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.consignee-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+}
+
+.consignee-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Container and Grid Styles */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 10fr 3fr 3fr 3fr 3fr 1fr 4fr;
+    border-bottom: 1px solid black;
+}
+
+.grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 0;
+}
+
+/* Text Styling */
+.bold-text {
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Border Styles */
+.border-right {
+    border-right: 1px solid black;
+}
+
+.center {
+    text-align: center;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 10fr 3fr 3fr 3fr 3fr 1fr 4fr;
+}
+
+.data-item {
+    display: flex;
+    align-items: center;
+    padding: 2px 0;
+}
+
+.center {
+    justify-content: center;
+}
+
+.align-start {
+    justify-content: start;
+    padding: 8px 4px;
+}
+
+.align-end {
+    justify-content: end;
+}
+
+.border-right {
+    border-right: 1px solid black;
+}
+
+.padding-large {
+    padding: 8px 4px;
+}
+
+.padding-small {
+    padding: 2px 4px;
+}
+
+.bold-text {
+    font-weight: bold;
+}
+
+.italic-text {
+    font-style: italic;
+}
+
+.border-top {
+    border-top: 1px solid black;
+}
+
+.border-bottom {
+    border-bottom: 1px solid black;
+}
+
+.padding-4 {
+    padding: 4px;
+}
+
+.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-space-between {
+    display: flex;
+    justify-content: space-between;
+}
+
+.align-start {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.end {
+    display: flex;
+    justify-content: end;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tax-breakdown-grid {
+    display: grid;
+    grid-template-columns: 11fr 3fr 5fr 5fr 4fr;
+}
+
+.tax-amount-grid {
+    display: grid;
+    grid-template-columns: 11fr 3fr 2fr 3fr 2fr 3fr 4fr;
+}
+
+.rate-amount-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+}
+
+.underline-text {
+    text-decoration: underline;
+}
+
+.grid-2-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.tax-pan-section {
+    display: grid;
+    grid-template-columns: 1fr 6fr;
+}
+
+.signature-section {
+    height: 15vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

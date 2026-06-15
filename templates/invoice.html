@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>INVOICE</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      /* General Styles */
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      #main {
+        width: 100%;
+        padding: 20px 30px;
+      }
+
+      .invoice-title {
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      /* Ack Section */
+      .ack-section {
+        /* width: 20%; */
+        margin-bottom: 10px;
+      }
+
+      .ack-grid {
+        /* display: grid; */
+        grid-template-columns: 1fr 2fr;
+        gap: 8px;
+      }
+
+      .ack-label {
+        /* display: flex;
+        justify-content: space-between; */
+      }
+
+      .bold-text {
+        font-weight: bold;
+      }
+
+      /* Company Section */
+      .company-section {
+        border: 1px solid black;
+      }
+
+      .company-header {
+        display: flex;
+        gap: 8px;
+        border-bottom: 1px solid black;
+      }
+
+      .company-logo {
+        width: 20%;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+      }
+
+      .company-details {
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .company-info {
+        width: 100%;
+        margin-bottom: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .company-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 8px;
+      }
+
+      .company-label {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* Consignee Section */
+      .consignee-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .consignee-column {
+        padding: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-right: 1px solid black;
+        border-bottom: 1px solid black;
+      }
+
+      .consignee-info {
+        width: 50%;
+        margin-bottom: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .consignee-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 8px;
+      }
+
+      .consignee-label {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* Container and Grid Styles */
+      .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 10fr 3fr 3fr 3fr 3fr 1fr 4fr;
+        border-bottom: 1px solid black;
+      }
+
+      .grid-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 0;
+      }
+
+      /* Text Styling */
+      .bold-text {
+        font-weight: bold;
+        text-align: center;
+      }
+
+      /* Border Styles */
+      .border-right {
+        border-right: 1px solid black;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .data-grid {
+        display: grid;
+        grid-template-columns: 1fr 10fr 3fr 3fr 3fr 3fr 1fr 4fr;
+      }
+
+      .data-item {
+        display: flex;
+        align-items: center;
+        padding: 2px 0;
+      }
+
+      .center {
+        justify-content: center;
+      }
+
+      .align-start {
+        justify-content: start;
+        padding: 8px 4px;
+      }
+
+      .align-end {
+        justify-content: end;
+      }
+
+      .border-right {
+        border-right: 1px solid black;
+      }
+
+      .padding-large {
+        padding: 8px 4px;
+      }
+
+      .padding-small {
+        padding: 2px 4px;
+      }
+
+      .bold-text {
+        font-weight: bold;
+      }
+
+      .italic-text {
+        font-style: italic;
+      }
+
+      .border-top {
+        border-top: 1px solid black;
+      }
+
+      .border-bottom {
+        border-bottom: 1px solid black;
+      }
+
+      .padding-4 {
+        padding: 4px;
+      }
+
+      .centered {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .flex-space-between {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .align-start {
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .end {
+        display: flex;
+        justify-content: end;
+      }
+
+      .flex-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .tax-breakdown-grid {
+        display: grid;
+        grid-template-columns: 11fr 3fr 5fr 5fr 4fr;
+      }
+
+      .tax-breakdown-grid-2 {
+        display: grid;
+        grid-template-columns: 11fr 5fr 8fr 6fr;
+      }
+
+      .tax-amount-grid {
+        display: grid;
+        grid-template-columns: 11fr 3fr 2fr 3fr 2fr 3fr 4fr;
+      }
+
+      .tax-amount-grid-2 {
+        display: grid;
+        grid-template-columns: 11fr 5fr 4fr 4fr 6fr;
+      }
+
+      .rate-amount-grid {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+      }
+
+      .rate-amount-grid-2 {
+        display: grid;
+        grid-template-columns: 2fr 2fr;
+      }
+
+      .underline-text {
+        text-decoration: underline;
+      }
+
+      .grid-2-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tax-pan-section {
+        display: grid;
+        grid-template-columns: 1fr 6fr;
+      }
+
+      .signature-section {
+        height: 15vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="main">
+      <h3 class="invoice-title">Tax Invoice</h3>
+      <div class="ack-section">
+        <div class="ack-grid">
+          <div class="ack-label">
+            <p>Ack No. : <b>{{ackNumber}}</b></p>
+          </div>
+        </div>
+        <div class="ack-grid">
+          <div class="ack-label">
+            <p>Ack Date : <b>{{ackDate}}</b></p>
+          </div>
+        </div>
+      </div>
+      <div class="company-section">
+        <div class="company-header">
+          <div class="company-logo">
+            <img   src="https://i.postimg.cc/HLXpTp0J/mitvana-logo-copy.png" alt="logo" />
+          </div>
+          <div class="company-details">
+            <h4>MATXIN LABS PVT LIMITED            </h4>
+            <p>L-21, F-4, LIC Colony</p>
+            <p>Sector-14, Jeevan Bima Nagar</p>
+            <p>Bangalore</p>
+            <p>Karnataka, India - 560075</p>
+            <div class="company-info">
+              <div class="company-grid">
+                <div class="company-label">
+                  <p>GSTIN/UIN</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>29AAHCM0834C1ZP</p>
+                </div>
+              </div>
+              <div class="company-grid">
+                <div class="company-label">
+                  <p>PAN</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>AAHCM0834C</p>
+                </div>
+              </div>
+              <div class="company-grid">
+                <div class="company-label">
+                  <p>E-Mail</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>accounts@matxinlabs.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="consignee-section">
+          <div class="consignee-column">
+            <span>Consignee (Ship to)</span>
+            <h4>{{userName}}</h4>
+            <p>{{userAddress}}</p>
+            <!-- <p>
+              {{userAddress2}}
+            </p> -->
+            <p>{{userCity}}, {{userPostalCode}}</p>
+            <div class="consignee-info">
+              <!-- <div class="consignee-grid">
+                <div class="consignee-label">
+                  <p>GSTIN/UIN</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>785JN7NSD99FGVK</p>
+                </div>
+              </div> -->
+              <div class="consignee-grid">
+                <div class="consignee-label">
+                  <p>State</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>{{userState}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="consignee-column">
+            <span>Buyer (Bill to)</span>
+            <h4>{{userName}}</h4>
+            <p>{{userAddress}}</p>
+            <!-- <p>
+              {{userAddress2}}
+            </p> -->
+            <p>{{userCity}} , {{userPostalCode}}</p>
+            <div class="consignee-info">
+              <!-- <div class="consignee-grid">
+                <div class="consignee-label">
+                  <p>GSTIN/UIN</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>785JN7NSD99FGVK</p>
+                </div>
+              </div> -->
+              <div class="consignee-grid">
+                <div class="consignee-label">
+                  <p>State</p>
+                  <span>:</span>
+                </div>
+                <div>
+                  <p>{{userState}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-container">
+          <div class="grid-item center bold-text border-right">
+            <p>Sr. No.</p>
+          </div>
+          <div class="grid-item center bold-text border-right">
+            <p>Description of Goods</p>
+          </div>
+          <div class="grid-item center bold-text border-right">
+            <p>HSN/SAC</p>
+          </div>
+          <div class="grid-item center bold-text border-right">
+            <p>MRP/ Marginal</p>
+          </div>
+          <div class="grid-item center bold-text border-right">
+            <p>Quantity</p>
+          </div>
+          <div class="grid-item center bold-text border-right">
+            <p>Rate</p>
+          </div>
+          <div class="grid-item center bold-text border-right">
+            <p>per</p>
+          </div>
+          <div class="grid-item center bold-text">
+            <p>Amount</p>
+          </div>
+        </div>
+
+        <!-- Data Rows -->
+      {{orderItems}}
+
+
+        <!-- Shipping Charges -->
+        <div class="data-grid">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div
+            class="data-item align-end italic-text border-right padding-large"
+          >
+            <p class="bold-text">Shipping Charges</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text"></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">{{shippingCharges}}</p>
+          </div>
+        </div>
+
+         <!-- Total Charges -->
+         <div class="data-grid">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div
+            class="data-item align-end italic-text border-right padding-large"
+          >
+            <p class="bold-text">Sub Total</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text"></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">{{subTotalCharges}}</p>
+          </div>
+        </div>
+
+         <!-- Discounted Price -->
+         <div class="data-grid">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div
+            class="data-item align-end italic-text border-right padding-large"
+          >
+            <p class="bold-text">Discount</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text"></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">{{discountPrice}}</p>
+          </div>
+        </div>
+
+
+        <!-- CGST -->
+        <!-- <div class="data-grid">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div
+            class="data-item align-end italic-text border-right padding-large"
+          >
+            <p class="bold-text">CGST</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text"></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">{{cgst}}</p>
+          </div>
+        </div> -->
+
+        <!-- SGST -->
+        <!-- <div class="data-grid">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div
+            class="data-item align-end italic-text border-right padding-large"
+          >
+            <p class="bold-text">SGST</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text"></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">{{sgst}}</p>
+          </div>
+        </div> -->
+
+        {{taxItems}}
+
+        <!-- round-off -->
+        <!-- <div class="data-grid">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div
+            class="data-item align-end italic-text border-right padding-large"
+          >
+            <p class="bold-text">Roundoff</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text"></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">( - ) 0.28</p>
+          </div>
+        </div> -->
+        <!-- sub total -->
+        <div class="data-grid border-top">
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end border-right padding-large">
+            <p class="bold-text">Total</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p class="bold-text">{{totalProductQuantity}} Nos</p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item center border-right">
+            <p></p>
+          </div>
+          <div class="data-item align-end padding-small">
+            <p class="bold-text">₹ {{totalOrderValue}}</p>
+          </div>
+        </div>
+        <!-- Amount Chargeable Section -->
+        <div class="border-top">
+          <div class="flex-space-between padding-4">
+            <p>Amount Chargeable (in words)</p>
+            <p>E & O.E</p>
+          </div>
+          <h4 class="padding-4">INR {{totalAmountInWords}}</h4>
+        </div>
+
+        <!-- Tax Breakdown Headers -->
+        <!-- <div class="border-top tax-breakdown-grid">
+          <div class="border-right centered padding-4">HSN/SAC</div>
+          <div class="border-right centered padding-4">Taxable Value</div>
+
+          <div class="border-right">
+            <div class="centered padding-4">CGST</div>
+            <div class="rate-amount-grid border-top">
+              <div class="border-right centered padding-4">Rate</div>
+              <div class="centered padding-4">Amount</div>
+            </div>
+          </div>
+
+          <div class="border-right">
+            <div class="centered padding-4">SGST/UTGST</div>
+            <div class="rate-amount-grid border-top">
+              <div class="border-right centered padding-4">Rate</div>
+              <div class="centered padding-4">Amount</div>
+            </div>
+          </div>
+
+          <div class="centered flex-column padding-4">
+            <p>Total</p>
+            <p>Tax Amount</p>
+          </div>
+        </div> -->
+
+        <!-- Tax Breakdown Rows -->
+        <!-- <div class="border-top tax-amount-grid">
+          <div class="border-right padding-4 align-start">{{allHSN}}</div>
+          <div class="border-right centered padding-4">{{totalPriceWithoutTaxIncludingShipping}}</div>
+          <div class="border-right end padding-4">9%</div>
+          <div class="border-right end padding-4">{{cgst}}</div>
+          <div class="border-right end padding-4">9%</div>
+          <div class="border-right end padding-4">{{sgst}}</div>
+          <div class="end padding-4">{{totalTax}}</div>
+        </div> -->
+
+        <!-- Totals Row -->
+        <!-- <div class="border-top tax-amount-grid">
+          <div class="border-right end bold-text padding-4">Total</div>
+          <div class="border-right centered bold-text padding-4">{{totalPriceWithoutTaxIncludingShipping}}</div>
+          <div class="border-right padding-4"></div>
+          <div class="border-right end bold-text padding-4">{{cgst}}</div>
+          <div class="border-right padding-4"></div>
+          <div class="border-right end bold-text padding-4">{{sgst}}</div>
+          <div class="end bold-text padding-4">{{totalTax}}</div>
+        </div> -->
+
+        {{orderTaxItems}}
+
+        <!-- Tax Amount and PAN Section -->
+        <div class="border-top">
+          <div class="tax-pan-section">
+            <div class="padding-4 flex-space-between">
+              <p>Tax Amount (in Words)</p>
+              <span>:</span>
+            </div>
+            <div class="padding-4 align-start bold-text">
+              <p>
+                INR {{totalTaxInWords}}
+              </p>
+            </div>
+          </div>
+          <div class="tax-pan-section">
+            <div class="padding-4 flex-space-between">
+              <p>Company's PAN</p>
+              <span>:</span>
+            </div>
+            <div class="padding-4 align-start bold-text">
+              <p>AAHCM0834C</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Declaration and Signature Section -->
+        <div class="grid-2-col">
+          <div class="border-right padding-4">
+            <p class="underline-text">Declaration</p>
+            <p>
+              We declare that this invoice shows the actual price of the goods
+              described and that all particulars are true and correct.
+            </p>
+          </div>
+          <div class="border-top signature-section">
+            <div class="padding-4 end bold-text">
+              <p>for Matxin Labs Pvt. Ltd.</p>
+            </div>
+            <div class="padding-4 end">
+              <p>Authorised Signatory</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br /><br />
+      <div>
+        <p>Note: This is a computer-generated invoice and does not require a physical signature.</p>
+      </div>
+    </div>
+  </body>
+</html>
